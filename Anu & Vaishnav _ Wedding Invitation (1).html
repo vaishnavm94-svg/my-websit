@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Anu &amp; Vaishnav | Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for Royal Hindu Wedding Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- Custom Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF9',
+            pearl: '#FAF5E8',
+            gold: {
+              light: '#F3E5AB',
+              DEFAULT: '#D4AF37',
+              mid: '#C59B27',
+              dark: '#AA7C11',
+              deep: '#8B6508'
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Keyframe Animations */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.03); }
+    }
+    @keyframes shimmerGold {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes sealRipple {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
+      50% { box-shadow: 0 0 0 9px rgba(212, 175, 55, 0); }
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 48s linear infinite;
+    }
+    .animate-float-pulse {
+      animation: floatPulse 4s ease-in-out infinite;
+    }
+    .animate-seal-ripple {
+      animation: sealRipple 2.4s infinite;
+    }
+    .animate-music-playing {
+      animation: musicPulse 2s infinite;
+    }
+    .animate-bounce-down {
+      animation: bounceDown 1.8s ease-in-out infinite;
+    }
+
+    /* Metallic Gold Foil Text */
+    .gold-foil-text {
+      background: linear-gradient(
+        110deg,
+        #8B6508 15%,
+        #D4AF37 35%,
+        #F7E396 50%,
+        #C59B27 65%,
+        #8B6508 85%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerGold 6s linear infinite;
+    }
+
+    /* Ornate Gold Border Frame */
+    .royal-card-border {
+      border: 1.5px solid rgba(197, 155, 39, 0.55);
+      box-shadow:
+        0 12px 42px -10px rgba(139, 101, 8, 0.16),
+        inset 0 0 0 6px #FFFDF9,
+        inset 0 0 0 7.5px rgba(212, 175, 55, 0.38);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Royal Gate Overlay & Sliding Doors */
+    #gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #FFFDF9;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 1.1s ease-in-out, visibility 1.1s ease-in-out;
+    }
+    #gate-left, #gate-right {
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      pointer-events: none;
+    }
+    #gate-overlay.opened #gate-left {
+      transform: translateX(-100%);
+    }
+    #gate-overlay.opened #gate-right {
+      transform: translateX(100%);
+    }
+    #gate-overlay.opened #gate-center-content {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #gate-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Subtle Mandala Watermark Pattern */
+    .mandala-bg {
+      background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+    }
+
+    /* Scratch-off Canvas Touch Prevention while Scratching */
+    #scratch-canvas {
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+    #scratch-canvas.revealed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-stone-800 font-cormorant antialiased selection:bg-gold-light selection:text-stone-900 overflow-x-hidden">
+
+  <!-- Ambient Floating Gold Dust Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- INTERACTIVE ROYAL GATE OVERLAY -->
+  <div id="gate-overlay" role="button" tabindex="0" aria-label="Tap anywhere to open wedding invitation" onclick="openInvitation(event)" ontouchend="openInvitation(event)">
+
+    <!-- Left Ornamental Temple Door -->
+    <div id="gate-left" class="w-1/2 h-full bg-gradient-to-br from-white via-pearl to-gold-light/35 border-r border-gold/45 relative flex items-center justify-end overflow-hidden pointer-events-none">
+      <svg class="w-72 h-72 sm:w-96 sm:h-96 text-gold/25 translate-x-1/2 pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="100" cy="100" r="92" stroke-dasharray="3 3"/>
+        <circle cx="100" cy="100" r="76"/>
+        <circle cx="100" cy="100" r="58" stroke-dasharray="2 4"/>
+        <circle cx="100" cy="100" r="40"/>
+        <path d="M100 8 L108 32 L100 24 L92 32 Z M100 192 L108 168 L100 176 L92 168 Z M8 100 L32 92 L24 100 L32 108 Z M192 100 L168 92 L176 100 L168 108 Z" fill="currentColor" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Right Ornamental Temple Door -->
+    <div id="gate-right" class="w-1/2 h-full bg-gradient-to-bl from-white via-pearl to-gold-light/35 border-l border-gold/45 relative flex items-center justify-start overflow-hidden pointer-events-none">
+      <svg class="w-72 h-72 sm:w-96 sm:h-96 text-gold/25 -translate-x-1/2 pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="100" cy="100" r="92" stroke-dasharray="3 3"/>
+        <circle cx="100" cy="100" r="76"/>
+        <circle cx="100" cy="100" r="58" stroke-dasharray="2 4"/>
+        <circle cx="100" cy="100" r="40"/>
+        <path d="M100 8 L108 32 L100 24 L92 32 Z M100 192 L108 168 L100 176 L92 168 Z M8 100 L32 92 L24 100 L32 108 Z M192 100 L168 92 L176 100 L168 108 Z" fill="currentColor" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Center Gold Embossed Ganesha Seal & Visible Tap Button -->
+    <div id="gate-center-content" class="absolute inset-0 flex flex-col items-center justify-between py-10 px-4 text-center z-20">
+
+      <!-- Top Wedding Header -->
+      <div class="mt-4 pointer-events-none">
+        <p class="font-cinzel font-semibold text-xs sm:text-sm tracking-[0.3em] uppercase text-gold-deep">
+          Wedding Invitation
+        </p>
+      </div>
+
+      <!-- Center Embossed Seal & Prominent Button -->
+      <div class="flex flex-col items-center justify-center my-auto">
+        <div class="relative flex items-center justify-center mb-6">
+          <!-- Rotating Outer Gold Halo -->
+          <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-dashed border-gold/80 animate-spin-slow pointer-events-none"></div>
+
+          <!-- Gold Embossed Ganesha Medallion Seal -->
+          <div class="absolute w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-[#F9E79F] via-[#D4AF37] to-[#8B6508] shadow-2xl flex flex-col items-center justify-center border-2 border-white/90 animate-seal-ripple transition-transform duration-300 active:scale-95">
+            <svg class="w-12 h-14 sm:w-14 sm:h-16 text-white drop-shadow" viewBox="0 0 120 140" fill="none">
+              <path d="M60 10 C60 10 56 18 60 22 C64 18 60 10 60 10 Z" fill="currentColor"/>
+              <path d="M47 16 C52 20 56 23 60 23 C64 23 68 20 73 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M58 34 C44 36 38 48 44 60 C49 69 62 72 64 84 C66 95 56 105 48 102 C43 100 44 93 49 93" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M68 40 C82 36 92 46 88 59 C85 68 75 71 71 67" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M45 43 C33 41 26 50 30 61 C33 68 41 70 44 67" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="67" cy="49" r="2.5" fill="currentColor"/>
+              <path d="M67 61 L74 65" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="font-playfair italic font-bold text-lg sm:text-xl text-white leading-none mt-0.5 drop-shadow">A &amp; V</span>
+          </div>
+        </div>
+
+        <h1 class="font-cinzel text-xl sm:text-2xl font-semibold text-stone-800 tracking-[0.16em] uppercase">
+          Anu &amp; Vaishnav
+        </h1>
+        <p class="font-cormorant italic text-base sm:text-lg text-stone-600 mt-1 mb-5">
+          Sunday, 31 January 2027
+        </p>
+
+        <!-- Visible Gold "Tap to Open Invitation" Button -->
+        <button type="button" onclick="openInvitation(event)" ontouchend="openInvitation(event)" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#8B6508] via-[#C59B27] to-[#8B6508] text-white font-cinzel text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase shadow-lg border border-gold-light/70 active:scale-95 transition-transform">
+          Tap to Open Invitation
+        </button>
+      </div>
+
+      <!-- Bottom Instant Fallback Link -->
+      <div class="mb-2">
+        <button type="button" onclick="forceHideGate(event)" ontouchend="forceHideGate(event)" class="font-sans text-xs text-stone-500 underline decoration-gold/70 hover:text-gold-deep px-4 py-2">
+          Having trouble? View Invitation Directly
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right Circular Gold Music Toggle Button -->
+  <button id="audio-toggle" type="button" onclick="toggleAudio()" aria-label="Toggle Background Music" title="Toggle Background Music" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-[#2B2118] to-[#1A130D] border-2 border-gold shadow-xl flex items-center justify-center text-gold-light hover:scale-105 active:scale-95 transition-all duration-300">
+    <svg id="icon-sound-on" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+    <svg id="icon-sound-off" class="w-5 h-5 hidden opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0zM3 3l18 18"/>
+    </svg>
+  </button>
+
+  <!-- Top-Right Falling Flower Animation Toggle Button -->
+  <button id="flower-toggle" type="button" onclick="toggleFallingFlowers()" aria-label="Toggle Falling Flowers" title="Toggle Falling Flowers" class="fixed top-4 right-20 sm:top-6 sm:right-22 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-[#FFFDF9] to-[#FAF5E8] border-2 border-gold shadow-xl flex items-center justify-center text-gold-deep hover:scale-105 active:scale-95 transition-all duration-300">
+    <svg id="icon-flowers-on" class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 7.5c1.1-1.8 3.6-2.2 5-.8 1.4 1.4 1 3.9-.8 5 1.8 1.1 2.2 3.6.8 5-1.4 1.4-3.9 1-5-.8-1.1 1.8-3.6 2.2-5 .8-1.4-1.4-1-3.9.8-5-1.8-1.1-2.2-3.6-.8-5 1.4-1.4 3.9-1 5 .8zm0 2.7a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6z"/>
+    </svg>
+    <svg id="icon-flowers-off" class="w-5 h-5 hidden opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5c1.1-1.8 3.6-2.2 5-.8 1.4 1.4 1 3.9-.8 5 1.8 1.1 2.2 3.6.8 5-1.4 1.4-3.9 1-5-.8-1.1 1.8-3.6 2.2-5 .8-1.4-1.4-1-3.9.8-5-1.8-1.1-2.2-3.6-.8-5 1.4-1.4 3.9-1 5 .8zM3 3l18 18"/>
+    </svg>
+  </button>
+
+  <!-- Dedicated Falling Flower Overlay Canvas (Marigold, Lotus & Jasmine Petals) -->
+  <canvas id="flower-canvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+
+  <!-- MAIN WEDDING INVITATION CONTAINER -->
+  <main class="relative z-20 max-w-2xl mx-auto px-3 sm:px-6 py-6 sm:py-12">
+
+    <!-- Outer Royal Temple Arch & Gold Frame Card -->
+    <article class="bg-white/95 backdrop-blur-sm rounded-t-[140px] sm:rounded-t-[200px] rounded-b-3xl royal-card-border px-5 sm:px-12 pt-12 pb-10 sm:pt-16 sm:pb-14 relative overflow-hidden mandala-bg">
+
+      <!-- Top Decorative Rotating Mandala Watermark behind Ganesha -->
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-72 sm:w-96 sm:h-96 pointer-events-none opacity-20">
+        <svg class="w-full h-full text-gold animate-spin-slow" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8">
+          <circle cx="100" cy="100" r="95" stroke-dasharray="4 3"/>
+          <circle cx="100" cy="100" r="80"/>
+          <circle cx="100" cy="100" r="65" stroke-dasharray="2 2"/>
+          <polygon points="100,10 120,75 185,75 132,115 152,180 100,140 48,180 68,115 15,75 80,75"/>
+          <polygon points="100,190 120,125 185,125 132,85 152,20 100,60 48,20 68,85 15,125 80,125"/>
+        </svg>
+      </div>
+
+      <!-- SECTION 1: LORD GANESHA INVOCATION & HOSTS (BRIDE'S PARENTS) -->
+      <header class="text-center relative z-10 reveal-on-scroll">
+        <div class="inline-flex flex-col items-center justify-center mb-3 animate-float-pulse">
+          <svg class="w-16 h-20 sm:w-20 sm:h-24 text-gold-dark drop-shadow-sm" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ganeshaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#AA7C11"/>
+                <stop offset="50%" stop-color="#E5C158"/>
+                <stop offset="100%" stop-color="#8B6508"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 10 C60 10 56 18 60 22 C64 18 60 10 60 10 Z" fill="url(#ganeshaGold)"/>
+            <path d="M47 16 C52 20 56 23 60 23 C64 23 68 20 73 16" stroke="url(#ganeshaGold)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M42 23 C50 27 55 29 60 29 C65 29 70 27 78 23" stroke="url(#ganeshaGold)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M58 34 C44 36 38 48 44 60 C49 69 62 72 64 84 C66 95 56 105 48 102 C43 100 44 93 49 93" stroke="url(#ganeshaGold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M68 40 C82 36 92 46 88 59 C85 68 75 71 71 67" stroke="url(#ganeshaGold)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M45 43 C33 41 26 50 30 61 C33 68 41 70 44 67" stroke="url(#ganeshaGold)" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="67" cy="49" r="2.2" fill="url(#ganeshaGold)"/>
+            <path d="M67 61 L74 65" stroke="url(#ganeshaGold)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M44 114 C54 120 68 120 78 114" stroke="url(#ganeshaGold)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="61" cy="126" r="2" fill="url(#ganeshaGold)"/>
+          </svg>
+        </div>
+
+        <p class="font-cormorant italic text-base sm:text-lg text-gold-dark/90 mb-4">
+          Together with their families
+        </p>
+
+        <h2 class="font-cormorant font-bold text-2xl sm:text-3xl text-stone-800 tracking-wide">
+          Mr. Babu &amp; Mrs. Suvarna Babu
+        </h2>
+
+        <p class="text-base sm:text-lg text-stone-600 mt-1.5 italic">
+          Koodamchalil, Padinhattummuri, Kakkodi, Ph:
+          <a href="tel:+919446889129" class="text-gold-deep font-semibold not-italic underline decoration-gold/60 hover:text-gold-dark transition-colors">
+            +91 94468 89129
+          </a>
+        </p>
+
+        <!-- Ornate Lotus Divider -->
+        <div class="flex items-center justify-center gap-3 my-6">
+          <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+          <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3C12 3 9 7.5 9 11C9 13.5 10.5 15 12 15C13.5 15 15 13.5 15 11C15 7.5 12 3 12 3ZM6.5 8C6.5 8 4 11.5 5.5 14.5C6.8 17 9.5 17 11 16C9 14 7.5 11 6.5 8ZM17.5 8C16.5 11 15 14 13 16C14.5 17 17.2 17 18.5 14.5C20 11.5 17.5 8 17.5 8ZM4 16.5C6 19 9.5 19.5 12 18.5C14.5 19.5 18 19 20 16.5C17 17.5 14.5 17.5 12 17C9.5 17.5 7 17.5 4 16.5Z"/>
+          </svg>
+          <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+        </div>
+
+        <p class="font-cormorant italic text-xl sm:text-2xl text-stone-700 leading-relaxed max-w-md mx-auto">
+          Request your esteemed presence with family on the occasion of the marriage of our daughter
+        </p>
+      </header>
+
+      <!-- SECTION 2: COUPLE NAMES (ANU & VAISHNAV) -->
+      <section class="text-center my-8 sm:my-10 relative z-10 reveal-on-scroll">
+        <div class="py-6 px-4 rounded-2xl bg-gradient-to-b from-pearl/75 via-white to-pearl/75 border border-gold/35 shadow-inner">
+          <!-- Bride Name -->
+          <h1 class="font-playfair italic font-bold text-4xl sm:text-6xl tracking-wide gold-foil-text py-1 drop-shadow-sm">
+            Anu
+          </h1>
+
+          <!-- Bride's Parents & Residence (No Brackets) -->
+          <p class="font-cormorant italic text-base sm:text-lg text-stone-600 mt-3 leading-snug">
+            D/o. Mr. Babu &amp; Mrs. Suvarna Babu,<br/>
+            Koodamchalil, Padinhattummuri, Kakkodi
+          </p>
+
+          <!-- Auspicious "with" Connector -->
+          <div class="flex items-center justify-center gap-3 my-3">
+            <span class="h-[1px] w-10 bg-gold/50"></span>
+            <span class="font-cormorant italic text-xl sm:text-2xl text-gold-dark">with</span>
+            <span class="h-[1px] w-10 bg-gold/50"></span>
+          </div>
+
+          <!-- Groom Name -->
+          <h1 class="font-playfair italic font-bold text-4xl sm:text-6xl tracking-wide gold-foil-text py-1 drop-shadow-sm">
+            Vaishnav
+          </h1>
+
+          <!-- Groom's Parents & Residence (No Brackets) -->
+          <p class="font-cormorant italic text-base sm:text-lg text-stone-600 mt-3 leading-snug">
+            S/o. Mr. Baby M. &amp; Mrs. Sheeba K.,<br/>
+            &ldquo;Malayil House&rdquo;, Badirur
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: OUR STORY (SCROLL-DRIVEN ANIMATED GOLDEN ARROW) -->
+      <section id="our-story-section" class="my-12 relative z-10 reveal-on-scroll">
+        <div class="text-center mb-6">
+          <p class="font-cinzel text-[11px] tracking-[0.28em] uppercase text-gold-dark mb-1">
+            A Journey Blessed by Destiny
+          </p>
+          <h2 class="font-script text-4xl sm:text-5xl gold-foil-text">
+            Our Story
+          </h2>
+          <div class="flex items-center justify-center gap-2 mt-2">
+            <span class="h-[1px] w-12 bg-gold/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span class="h-[1px] w-12 bg-gold/50"></span>
+          </div>
+
+          <!-- Pulsing Downward Scroll-Cue Arrow -->
+          <div class="mt-4 flex flex-col items-center justify-center text-gold-dark animate-bounce-down">
+            <span class="font-sans text-[10px] uppercase tracking-[0.22em] text-stone-500 mb-1">Scroll to follow</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v15m0 0l-5-5m5 5l5-5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div id="story-timeline-wrapper" class="relative max-w-lg mx-auto px-2 sm:px-4 py-4">
+          <svg id="story-arrow-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 400 720" preserveAspectRatio="none" fill="none">
+            <path d="M 200 16 C 325 90, 325 160, 200 220 C 75 280, 75 360, 200 420 C 325 480, 325 560, 200 620 C 145 648, 175 685, 200 704"
+                  stroke="#D4AF37"
+                  stroke-width="2"
+                  stroke-dasharray="4 6"
+                  opacity="0.28"/>
+            <path id="story-progress-path"
+                  d="M 200 16 C 325 90, 325 160, 200 220 C 75 280, 75 360, 200 420 C 325 480, 325 560, 200 620 C 145 648, 175 685, 200 704"
+                  stroke="#B8860B"
+                  stroke-width="2.8"
+                  stroke-linecap="round"/>
+            <g id="story-moving-arrow" transform="translate(200, 16) rotate(90)">
+              <circle cx="0" cy="0" r="11" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+              <path d="M -5 -5 L 6 0 L -5 5 L -2.5 0 Z" fill="#8B6508"/>
+            </g>
+          </svg>
+
+          <div class="space-y-9 relative z-10">
+            <!-- Milestone 1 -->
+            <div class="flex justify-start reveal-on-scroll">
+              <div class="w-[82%] sm:w-[74%] bg-white/95 border border-gold/40 rounded-2xl p-5 shadow-sm text-left">
+                <h3 class="font-script text-3xl sm:text-4xl text-gold-deep leading-tight">
+                  A Little Thought
+                </h3>
+                <p class="font-cormorant text-lg sm:text-xl text-stone-700 mt-1.5 leading-snug">
+                  A little thought from our parents to bring us together.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 2 (Without "Ashram") -->
+            <div class="flex justify-end reveal-on-scroll">
+              <div class="w-[82%] sm:w-[74%] bg-white/95 border border-gold/40 rounded-2xl p-5 shadow-sm text-right">
+                <h3 class="font-script text-3xl sm:text-4xl text-gold-deep leading-tight">
+                  First Meeting
+                </h3>
+                <p class="font-cormorant text-lg sm:text-xl text-stone-700 mt-1.5 leading-snug">
+                  First meeting at Shantigiri, where two paths crossed under serene blessings.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="flex justify-start reveal-on-scroll">
+              <div class="w-[82%] sm:w-[74%] bg-white/95 border border-gold/40 rounded-2xl p-5 shadow-sm text-left">
+                <h3 class="font-script text-3xl sm:text-4xl text-gold-deep leading-tight">
+                  Lost in Conversation
+                </h3>
+                <p class="font-cormorant text-lg sm:text-xl text-stone-700 mt-1.5 leading-snug">
+                  Lost in conversation for long hours&mdash;talking, laughing, and getting to know each other.
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone 4 -->
+            <div class="flex justify-end reveal-on-scroll">
+              <div class="w-[82%] sm:w-[74%] bg-white/95 border border-gold/40 rounded-2xl p-5 shadow-sm text-right">
+                <h3 class="font-script text-3xl sm:text-4xl text-gold-deep leading-tight">
+                  A Simple Yes
+                </h3>
+                <p class="font-cormorant text-lg sm:text-xl text-stone-700 mt-1.5 leading-snug">
+                  Love begins with a simple yes&mdash;a heartfelt promise growing into our forever.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: LIVE COUNTDOWN TO MUHURTHAM -->
+      <section class="my-8 text-center relative z-10 reveal-on-scroll">
+        <p class="font-cinzel text-xs tracking-[0.22em] uppercase text-gold-dark mb-3">
+          Counting Down to the Auspicious Muhurtham
+        </p>
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+          <div class="bg-pearl/90 border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+            <span id="cd-days" class="block font-cinzel font-bold text-2xl sm:text-3xl text-gold-deep">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-500">Days</span>
+          </div>
+          <div class="bg-pearl/90 border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+            <span id="cd-hours" class="block font-cinzel font-bold text-2xl sm:text-3xl text-gold-deep">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-500">Hours</span>
+          </div>
+          <div class="bg-pearl/90 border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+            <span id="cd-mins" class="block font-cinzel font-bold text-2xl sm:text-3xl text-gold-deep">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-500">Mins</span>
+          </div>
+          <div class="bg-pearl/90 border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+            <span id="cd-secs" class="block font-cinzel font-bold text-2xl sm:text-3xl text-gold-deep">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-500">Secs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: WEDDING CEREMONY DETAILS (NO LOCATION AFTER MUHURTHAM) -->
+      <section class="my-9 relative z-10 reveal-on-scroll">
+        <div class="text-center mb-4">
+          <span class="inline-block px-4 py-1 rounded-full bg-gold-light/40 border border-gold/40 font-cinzel text-xs tracking-[0.2em] uppercase text-gold-deep">
+            Wedding Ceremony
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 items-center divide-y sm:divide-y-0 sm:divide-x divide-gold/40 bg-white border border-gold/40 rounded-2xl shadow-sm py-5 px-3 text-center">
+
+          <!-- Column 1: Date -->
+          <div class="py-3 sm:py-2 px-2 flex flex-col items-center justify-center">
+            <span class="italic text-lg text-stone-600">On</span>
+            <span class="italic text-lg font-medium text-stone-700">Sunday</span>
+            <span class="font-cinzel font-bold text-4xl sm:text-5xl gold-foil-text my-1">31</span>
+            <span class="italic text-lg text-stone-700">January</span>
+            <span class="font-cinzel text-base font-semibold text-stone-700">2027</span>
+          </div>
+
+          <!-- Column 2: Muhurtham -->
+          <div class="py-3 sm:py-2 px-2 flex flex-col items-center justify-center">
+            <div class="w-9 h-9 rounded-full bg-pearl border border-gold/50 flex items-center justify-center text-gold-dark mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+              </svg>
+            </div>
+            <span class="italic font-semibold text-lg text-gold-deep">Muhurtham</span>
+            <span class="italic text-lg text-stone-700 mt-0.5">10:40 am to</span>
+            <span class="italic text-lg text-stone-700">11:00 am</span>
+          </div>
+
+        </div>
+
+        <!-- Action Button for Wedding Ceremony -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+          <button type="button" onclick="downloadICS('wedding')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-gold text-gold-deep font-sans text-xs font-medium tracking-wide hover:bg-pearl transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Save Wedding Date
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 6: WEDDING EVE FUNCTION -->
+      <section class="my-9 relative z-10 reveal-on-scroll">
+        <div class="rounded-2xl bg-gradient-to-br from-pearl via-white to-gold-light/25 border border-gold/45 p-6 sm:p-8 text-center shadow-sm relative overflow-hidden">
+
+          <span class="inline-block px-4 py-1 rounded-full bg-white border border-gold/40 font-cinzel text-xs tracking-[0.2em] uppercase text-gold-deep mb-3">
+            Wedding Eve Function
+          </span>
+
+          <p class="font-cormorant italic text-xl sm:text-2xl text-stone-800 leading-relaxed">
+            You are specially invited for the wedding eve function<br/>
+            on <strong class="font-semibold text-stone-900">Saturday, 30th January 2027</strong><br/>
+            Between <strong class="font-semibold text-stone-900">3:00 pm &amp; 10:00 pm</strong><br/>
+            at our residence at <strong class="font-semibold text-gold-deep">Koodamchalil, Padinhattummuri, Kakkodi</strong>
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+            <a href="https://maps.app.goo.gl/3sR7QjXPMwEMWdUD8?g_st=aw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-deep to-gold text-white font-sans text-xs font-medium tracking-wide shadow hover:shadow-md transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              Open Venue in Google Maps
+            </a>
+
+            <button type="button" onclick="downloadICS('eve')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-gold text-gold-deep font-sans text-xs font-medium tracking-wide hover:bg-pearl transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Save Eve Function
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FOREVER BEGINS WITH INTERACTIVE SCRATCH-OFF COUPLE PHOTO (2511.jpg) -->
+      <section class="my-10 relative z-10 reveal-on-scroll">
+        <div class="rounded-3xl bg-gradient-to-b from-pearl via-white to-pearl border-2 border-gold/45 p-5 sm:p-9 text-center shadow-md relative">
+          <div class="flex items-center justify-center mb-2">
+            <svg class="w-40 h-5 text-gold-dark" viewBox="0 0 180 20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <line x1="10" y1="10" x2="68" y2="10"/>
+              <path d="M68 10 C76 10 78 3 84 5 C88 6 88 12 83 13"/>
+              <polygon points="90,5 94,10 90,15 86,10" fill="currentColor"/>
+              <path d="M112 10 C104 10 102 3 96 5 C92 6 92 12 97 13"/>
+              <line x1="112" y1="10" x2="170" y2="10"/>
+            </svg>
+          </div>
+
+          <h2 class="font-script text-4xl sm:text-6xl gold-foil-text py-1">
+            Forever Begins
+          </h2>
+
+          <p class="font-cormorant italic text-lg sm:text-xl text-stone-700 max-w-md mx-auto mt-1 mb-5 leading-relaxed">
+            Two families, two hearts, a beautiful future with God&rsquo;s blessings.
+          </p>
+
+          <!-- Ornate Gold-Bordered Scratch-Off Portrait Frame -->
+          <div class="mx-auto max-w-xs sm:max-w-sm">
+            <div id="scratch-container" class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border-2 border-gold shadow-xl bg-pearl select-none">
+
+              <!-- Underlying Couple Photo (2511.jpg with SVG fallback) -->
+              <img id="couple-photo"
+                   src="2511.jpg"
+                   onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;600&quot; height=&quot;800&quot; viewBox=&quot;0 0 600 800&quot;><rect width=&quot;600&quot; height=&quot;800&quot; fill=&quot;#FAF5E8&quot;/><rect x=&quot;28&quot; y=&quot;28&quot; width=&quot;544&quot; height=&quot;744&quot; rx=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;#D4AF37&quot; stroke-width=&quot;4&quot;/><circle cx=&quot;255&quot; cy=&quot;290&quot; r=&quot;62&quot; fill=&quot;#E8D5A3&quot; stroke=&quot;#8B6508&quot; stroke-width=&quot;3&quot;/><path d=&quot;M165 530 C165 430, 345 430, 345 530 Z&quot; fill=&quot;#FFFDF9&quot; stroke=&quot;#8B6508&quot; stroke-width=&quot;3&quot;/><circle cx=&quot;355&quot; cy=&quot;305&quot; r=&quot;56&quot; fill=&quot;#F3D5B5&quot; stroke=&quot;#8B6508&quot; stroke-width=&quot;3&quot;/><path d=&quot;M265 560 C275 445, 445 445, 465 560 Z&quot; fill=&quot;#EA580C&quot; opacity=&quot;0.85&quot; stroke=&quot;#8B6508&quot; stroke-width=&quot;3&quot;/><text x=&quot;300&quot; y=&quot;655&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia, serif&quot; font-style=&quot;italic&quot; font-size=&quot;34&quot; fill=&quot;#8B6508&quot;>Anu &amp; Vaishnav</text></svg>');"
+                   alt="Anu and Vaishnav"
+                   class="w-full h-full object-cover object-top block pointer-events-none" />
+
+              <div class="absolute inset-2 rounded-xl border border-gold-light/70 pointer-events-none z-10"></div>
+              <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-20"></canvas>
+            </div>
+
+            <div class="mt-3 flex items-center justify-center gap-3">
+              <span id="scratch-status-text" class="font-sans text-xs text-stone-500 italic">
+                Rub the gold foil above to reveal our photo
+              </span>
+              <button id="reveal-photo-btn" type="button" onclick="revealScratchPhoto()" class="font-sans text-[11px] font-medium text-gold-deep underline decoration-gold/70 hover:text-gold-dark px-2 py-1">
+                Reveal Photo
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center mt-5">
+            <svg class="w-40 h-5 text-gold-dark" viewBox="0 0 180 20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <line x1="10" y1="10" x2="68" y2="10"/>
+              <polygon points="90,5 94,10 90,15 86,10" fill="currentColor"/>
+              <line x1="112" y1="10" x2="170" y2="10"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: BLESSING CARD - "YOUR PRESENCE & PRAYERS" -->
+      <section class="my-9 relative z-10 reveal-on-scroll">
+        <div class="rounded-2xl bg-pearl/90 border border-gold/50 p-2 shadow-sm">
+          <div class="rounded-xl border border-gold/35 bg-white/95 px-6 py-7 text-center">
+            <h3 class="font-cinzel text-sm sm:text-base tracking-[0.22em] uppercase text-gold-deep font-semibold mb-3">
+              Your Presence &amp; Prayers
+            </h3>
+            <p class="font-cormorant italic text-xl sm:text-2xl text-stone-700 leading-relaxed max-w-md mx-auto">
+              Your presence, love, and prayers on our special day are the greatest gifts we could ask for.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: BEST WISHES & FOOTER -->
+      <footer class="text-center mt-8 pt-2 relative z-10 reveal-on-scroll">
+        <div class="flex items-center justify-center my-5">
+          <svg class="w-64 sm:w-80 h-6 text-gold-dark" viewBox="0 0 300 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="10" y1="12" x2="115" y2="12"/>
+            <path d="M115 12 C125 12 125 4 134 4 C141 4 142 12 135 15 C130 17 128 12 133 10" stroke-linecap="round"/>
+            <circle cx="150" cy="12" r="3" fill="currentColor"/>
+            <path d="M185 12 C175 12 175 4 166 4 C159 4 158 12 165 15 C170 17 172 12 167 10" stroke-linecap="round"/>
+            <line x1="185" y1="12" x2="290" y2="12"/>
+          </svg>
+        </div>
+
+        <p class="font-cormorant italic text-lg sm:text-xl text-stone-600">
+          Best Wishes from:
+        </p>
+        <p class="font-cormorant font-semibold italic text-2xl sm:text-3xl text-gold-deep mt-1">
+          Anugrah
+        </p>
+
+        <div class="mt-8 pt-5 border-t border-gold/25 flex flex-wrap items-center justify-center gap-3">
+          <a href="tel:+919446889129" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pearl border border-gold/40 text-stone-700 font-sans text-xs hover:bg-gold-light/30 transition">
+            <span>Call Host: +91 94468 89129</span>
+          </a>
+          <button type="button" onclick="shareOnWhatsApp()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pearl border border-gold/40 text-stone-700 font-sans text-xs hover:bg-gold-light/30 transition">
+            <span>Share on WhatsApp</span>
+          </button>
+          <button type="button" onclick="copyInviteLink()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pearl border border-gold/40 text-stone-700 font-sans text-xs hover:bg-gold-light/30 transition">
+            <span>Copy Link</span>
+          </button>
+        </div>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Subtle Notification Toast -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-stone-900/90 text-gold-light font-sans text-xs tracking-wide shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Message
+  </div>
+
+  <!-- JAVASCRIPT: GATE, STORY SCROLL ARROW, SCRATCH CARD, COUNTDOWN, CALENDAR & AUDIO -->
+  <script>
+    let gateAlreadyOpened = false;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function openInvitation(e) {
+      if (e && e.target && e.target.closest && e.target.closest('button[onclick^="forceHideGate"]')) {
+        return;
+      }
+      if (gateAlreadyOpened) return;
+      gateAlreadyOpened = true;
+
+      const overlay = document.getElementById('gate-overlay');
+      if (overlay) {
+        overlay.classList.add('opened');
+        setTimeout(() => {
+          overlay.style.display = 'none';
+        }, 1250);
+      }
+
+      setTimeout(triggerScrollReveals, 300);
+      setTimeout(updateStoryScrollArrow, 350);
+
+      try {
+        startBackgroundMusic();
+      } catch (err) {}
+    }
+
+    function forceHideGate(e) {
+      if (e) {
+        e.stopPropagation();
+      }
+      gateAlreadyOpened = true;
+      const overlay = document.getElementById('gate-overlay');
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
+      triggerScrollReveals();
+      updateStoryScrollArrow();
+      try {
+        startBackgroundMusic();
+      } catch (err) {}
+    }
+
+    document.getElementById('gate-overlay').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInvitation(e);
+      }
+    });
+
+    function triggerScrollReveals() {
+      const elements = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach(el => observer.observe(el));
+    }
+
+    function updateStoryScrollArrow() {
+      const section = document.getElementById('story-timeline-wrapper');
+      const progressPath = document.getElementById('story-progress-path');
+      const movingArrow = document.getElementById('story-moving-arrow');
+      if (!section || !progressPath || !movingArrow) return;
+
+      const pathLength = progressPath.getTotalLength();
+      if (!progressPath.dataset.initialized) {
+        progressPath.style.strokeDasharray = pathLength;
+        progressPath.style.strokeDashoffset = pathLength;
+        progressPath.dataset.initialized = 'true';
+      }
+
+      const rect = section.getBoundingClientRect();
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      const startTrigger = windowHeight * 0.78;
+      const endTrigger = windowHeight * 0.22;
+      const totalTravel = rect.height + (startTrigger - endTrigger);
+      const traveled = startTrigger - rect.top;
+      const progress = Math.min(1, Math.max(0, traveled / totalTravel));
+
+      const currentDraw = pathLength * progress;
+      progressPath.style.strokeDashoffset = pathLength - currentDraw;
+
+      const pt = progressPath.getPointAtLength(currentDraw);
+      const aheadPt = progressPath.getPointAtLength(Math.min(pathLength, currentDraw + 2));
+      const angleDeg = Math.atan2(aheadPt.y - pt.y, aheadPt.x - pt.x) * (180 / Math.PI);
+
+      movingArrow.setAttribute('transform', `translate(${pt.x}, ${pt.y}) rotate(${angleDeg})`);
+    }
+
+    window.addEventListener('scroll', updateStoryScrollArrow, { passive: true });
+    window.addEventListener('resize', updateStoryScrollArrow, { passive: true });
+
+    // Scratch-Off Gold Foil Photo Card
+    let isScratchRevealed = false;
+    let isScratching = false;
+    let scratchStrokeCount = 0;
+
+    function initScratchCard() {
+      const container = document.getElementById('scratch-container');
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      if (!container || !scratchCanvas || isScratchRevealed) return;
+
+      const rect = container.getBoundingClientRect();
+      const width = Math.max(240, Math.floor(rect.width || 320));
+      const height = Math.max(320, Math.floor(rect.height || 426));
+
+      scratchCanvas.width = width;
+      scratchCanvas.height = height;
+
+      const sCtx = scratchCanvas.getContext('2d');
+      const goldGrad = sCtx.createLinearGradient(0, 0, width, height);
+      goldGrad.addColorStop(0, '#9E7414');
+      goldGrad.addColorStop(0.25, '#E6C35C');
+      goldGrad.addColorStop(0.5, '#F9E79F');
+      goldGrad.addColorStop(0.75, '#C59B27');
+      goldGrad.addColorStop(1, '#8B6508');
+
+      sCtx.globalCompositeOperation = 'source-over';
+      sCtx.fillStyle = goldGrad;
+      sCtx.fillRect(0, 0, width, height);
+
+      sCtx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      sCtx.lineWidth = 1.5;
+      for (let i = -height; i < width + height; i += 18) {
+        sCtx.beginPath();
+        sCtx.moveTo(i, 0);
+        sCtx.lineTo(i + height * 0.6, height);
+        sCtx.stroke();
+      }
+
+      sCtx.strokeStyle = 'rgba(255, 253, 249, 0.75)';
+      sCtx.lineWidth = 1.5;
+      sCtx.setLineDash([5, 5]);
+      sCtx.strokeRect(14, 14, width - 28, height - 28);
+      sCtx.setLineDash([]);
+
+      sCtx.fillStyle = '#3D2B03';
+      sCtx.textAlign = 'center';
+
+      sCtx.beginPath();
+      sCtx.arc(width / 2, height / 2 - 28, 24, 0, Math.PI * 2);
+      sCtx.fillStyle = 'rgba(255, 253, 249, 0.85)';
+      sCtx.fill();
+      sCtx.strokeStyle = '#8B6508';
+      sCtx.lineWidth = 1.5;
+      sCtx.stroke();
+
+      sCtx.fillStyle = '#8B6508';
+      sCtx.font = 'bold 20px serif';
+      sCtx.fillText('✦', width / 2, height / 2 - 21);
+
+      sCtx.fillStyle = '#2C1E02';
+      sCtx.font = '600 17px "Cormorant Garamond", Georgia, serif';
+      sCtx.fillText('Scratch here to reveal our photo', width / 2, height / 2 + 18);
+
+      sCtx.fillStyle = 'rgba(44, 30, 2, 0.78)';
+      sCtx.font = 'italic 14px "Cormorant Garamond", Georgia, serif';
+      sCtx.fillText('Anu & Vaishnav', width / 2, height / 2 + 42);
+    }
+
+    function getScratchCoords(e, canvasEl) {
+      const rect = canvasEl.getBoundingClientRect();
+      let clientX = 0;
+      let clientY = 0;
+      if (e.touches && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvasEl.width,
+        y: ((clientY - rect.top) / rect.height) * canvasEl.height
+      };
+    }
+
+    function scratchAt(x, y) {
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      if (!scratchCanvas || isScratchRevealed) return;
+      const sCtx = scratchCanvas.getContext('2d');
+      const brushRadius = Math.max(24, scratchCanvas.width * 0.085);
+
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(x, y, brushRadius, 0, Math.PI * 2);
+      sCtx.fill();
+
+      scratchStrokeCount++;
+      if (scratchStrokeCount % 12 === 0) {
+        checkScratchPercentage();
+      }
+    }
+
+    function checkScratchPercentage() {
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      if (!scratchCanvas || isScratchRevealed) return;
+      try {
+        const sCtx = scratchCanvas.getContext('2d');
+        const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let clearedPixels = 0;
+        const step = 16;
+        let totalSamples = 0;
+
+        for (let i = 3; i < imgData.length; i += step) {
+          totalSamples++;
+          if (imgData[i] < 128) {
+            clearedPixels++;
+          }
+        }
+
+        if (totalSamples > 0 && (clearedPixels / totalSamples) >= 0.45) {
+          revealScratchPhoto();
+        }
+      } catch (err) {
+        if (scratchStrokeCount > 45) {
+          revealScratchPhoto();
+        }
+      }
+    }
+
+    function spawnSparkleBurst() {
+      const container = document.getElementById('scratch-container');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      for (let i = 0; i < 24; i++) {
+        const p = new GoldParticle();
+        p.x = rect.left + Math.random() * rect.width;
+        p.y = rect.top + Math.random() * rect.height;
+        p.size = Math.random() * 4.5 + 2;
+        p.speedY = (Math.random() - 0.7) * 2.5;
+        p.speedX = (Math.random() - 0.5) * 3;
+        p.opacity = 1;
+        particles.push(p);
+      }
+      if (particles.length > 90) {
+        particles = particles.slice(-70);
+      }
+      if (areFlowersFalling) {
+        for (let i = 0; i < 12; i++) {
+          const petal = new FallingFlowerPetal();
+          petal.x = rect.left + Math.random() * rect.width;
+          petal.y = rect.top + Math.random() * rect.height;
+          petal.vy = Math.random() * 1.1 + 0.6;
+          petal.vx = (Math.random() - 0.5) * 1.8;
+          flowerPetals.push(petal);
+        }
+        if (flowerPetals.length > 75) {
+          flowerPetals = flowerPetals.slice(-60);
+        }
+      }
+    }
+
+    function revealScratchPhoto() {
+      if (isScratchRevealed) return;
+      isScratchRevealed = true;
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const statusText = document.getElementById('scratch-status-text');
+      const revealBtn = document.getElementById('reveal-photo-btn');
+
+      if (scratchCanvas) {
+        scratchCanvas.classList.add('revealed');
+      }
+      if (statusText) {
+        statusText.textContent = 'Anu & Vaishnav — Forever Begins';
+      }
+      if (revealBtn) {
+        revealBtn.style.display = 'none';
+      }
+      spawnSparkleBurst();
+    }
+
+    (function setupScratchEvents() {
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      if (!scratchCanvas) return;
+
+      scratchCanvas.addEventListener('mousedown', (e) => {
+        isScratching = true;
+        const pos = getScratchCoords(e, scratchCanvas);
+        scratchAt(pos.x, pos.y);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isScratching) return;
+        const pos = getScratchCoords(e, scratchCanvas);
+        scratchAt(pos.x, pos.y);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isScratching) {
+          isScratching = false;
+          checkScratchPercentage();
+        }
+      });
+
+      scratchCanvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        isScratching = true;
+        const pos = getScratchCoords(e, scratchCanvas);
+        scratchAt(pos.x, pos.y);
+      }, { passive: false });
+
+      scratchCanvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (!isScratching) return;
+        const pos = getScratchCoords(e, scratchCanvas);
+        scratchAt(pos.x, pos.y);
+      }, { passive: false });
+
+      scratchCanvas.addEventListener('touchend', () => {
+        if (isScratching) {
+          isScratching = false;
+          checkScratchPercentage();
+        }
+      });
+    })();
+
+    // Live Countdown to Sunday, 31 January 2027, 10:40 AM IST (+05:30)
+    const weddingDate = new Date('2027-01-31T10:40:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Download .ICS Calendar File
+    function downloadICS(type) {
+      let icsContent = '';
+      let filename = '';
+
+      if (type === 'wedding') {
+        filename = 'Anu_and_Vaishnav_Wedding.ics';
+        icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Anu & Vaishnav Wedding//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20270131T051000Z',
+          'DTEND:20270131T053000Z',
+          'SUMMARY:Wedding Ceremony: Anu & Vaishnav',
+          'DESCRIPTION:Muhurtham 10:40 am to 11:00 am.',
+          'LOCATION:https://maps.app.goo.gl/3sR7QjXPMwEMWdUD8?g_st=aw',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+      } else {
+        filename = 'Anu_and_Vaishnav_Wedding_Eve.ics';
+        icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Anu & Vaishnav Wedding Eve//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20270130T093000Z',
+          'DTEND:20270130T163000Z',
+          'SUMMARY:Wedding Eve Function: Anu & Vaishnav',
+          'DESCRIPTION:Wedding Eve celebration between 3:00 pm & 10:00 pm at Koodamchalil, Padinhattummuri, Kakkodi.',
+          'LOCATION:https://maps.app.goo.gl/3sR7QjXPMwEMWdUD8?g_st=aw',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+      }
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Calendar reminder downloaded');
+    }
+
+    function shareOnWhatsApp() {
+      const shareUrl = window.location.href;
+      const text = encodeURIComponent(
+        'You are cordially invited to the wedding of Anu & Vaishnav on Sunday, 31 January 2027 (Muhurtham: 10:40 am to 11:00 am). View invitation: ' + shareUrl
+      );
+      window.open('https://wa.me/?text=' + text, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyInviteLink() {
+      const url = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Invitation link copied to clipboard');
+      } catch (e) {
+        showToast('Ready to share: ' + url);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Romantic Harp & Soft Piano Ambient Wedding Melody
+    let audioCtx = null;
+    let masterGain = null;
+    let padOsc1 = null;
+    let padOsc2 = null;
+    let padOsc3 = null;
+    let melodyTimer = null;
+    let isMusicPlaying = false;
+
+    const chordArpeggios = [
+      [174.61, 220.00, 261.63, 349.23, 440.00, 523.25, 440.00, 349.23],
+      [146.83, 220.00, 293.66, 349.23, 440.00, 587.33, 440.00, 349.23],
+      [116.54, 174.61, 233.08, 293.66, 349.23, 523.25, 440.00, 349.23],
+      [130.81, 196.00, 261.63, 349.23, 329.63, 392.00, 523.25, 392.00]
+    ];
+    let chordIndex = 0;
+    let arpStep = 0;
+
+    function triggerHarpPianoNote(freq, isAccent) {
+      try {
+        if (!audioCtx || !masterGain || !isMusicPlaying) return;
+        const now = audioCtx.currentTime;
+
+        const fundamental = audioCtx.createOscillator();
+        const fundGain = audioCtx.createGain();
+        fundamental.type = 'sine';
+        fundamental.frequency.setValueAtTime(freq, now);
+
+        const overtone = audioCtx.createOscillator();
+        const overGain = audioCtx.createGain();
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1450, now);
+        filter.frequency.exponentialRampToValueAtTime(420, now + 2.6);
+
+        const peakGain = isAccent ? 0.048 : 0.032;
+
+        fundGain.gain.setValueAtTime(0.0001, now);
+        fundGain.gain.linearRampToValueAtTime(peakGain, now + 0.035);
+        fundGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+        overGain.gain.setValueAtTime(0.0001, now);
+        overGain.gain.linearRampToValueAtTime(peakGain * 0.22, now + 0.015);
+        overGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+
+        fundamental.connect(filter);
+        overtone.connect(overGain);
+        overGain.connect(filter);
+        filter.connect(fundGain);
+        fundGain.connect(masterGain);
+
+        fundamental.start(now);
+        overtone.start(now);
+        fundamental.stop(now + 2.9);
+        overtone.stop(now + 1.0);
+      } catch (e) {}
+    }
+
+    function startBackgroundMusic() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.68, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (isMusicPlaying) return;
+
+        isMusicPlaying = true;
+        const now = audioCtx.currentTime;
+
+        padOsc1 = audioCtx.createOscillator();
+        padOsc2 = audioCtx.createOscillator();
+        padOsc3 = audioCtx.createOscillator();
+        const padGain = audioCtx.createGain();
+        const padFilter = audioCtx.createBiquadFilter();
+
+        padFilter.type = 'lowpass';
+        padFilter.frequency.setValueAtTime(380, now);
+
+        padOsc1.type = 'sine';
+        padOsc1.frequency.setValueAtTime(87.31, now);
+
+        padOsc2.type = 'sine';
+        padOsc2.frequency.setValueAtTime(130.81, now);
+
+        padOsc3.type = 'triangle';
+        padOsc3.frequency.setValueAtTime(220.00, now);
+
+        padGain.gain.setValueAtTime(0.0001, now);
+        padGain.gain.linearRampToValueAtTime(0.024, now + 2.0);
+
+        padOsc1.connect(padFilter);
+        padOsc2.connect(padFilter);
+        padOsc3.connect(padFilter);
+        padFilter.connect(padGain);
+        padGain.connect(masterGain);
+
+        padOsc1.start(now);
+        padOsc2.start(now);
+        padOsc3.start(now);
+
+        triggerHarpPianoNote(chordArpeggios[chordIndex][arpStep], true);
+        melodyTimer = setInterval(() => {
+          arpStep++;
+          if (arpStep >= chordArpeggios[chordIndex].length) {
+            arpStep = 0;
+            chordIndex = (chordIndex + 1) % chordArpeggios.length;
+          }
+          const isDownbeat = (arpStep === 0 || arpStep === 4);
+          triggerHarpPianoNote(chordArpeggios[chordIndex][arpStep], isDownbeat);
+        }, 620);
+
+        updateMusicButtonUI(true);
+      } catch (e) {
+        isMusicPlaying = false;
+      }
+    }
+
+    function stopBackgroundMusic() {
+      isMusicPlaying = false;
+      if (melodyTimer) {
+        clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
+      [padOsc1, padOsc2, padOsc3].forEach(osc => {
+        if (osc) {
+          try { osc.stop(); } catch (e) {}
+        }
+      });
+      padOsc1 = null;
+      padOsc2 = null;
+      padOsc3 = null;
+      updateMusicButtonUI(false);
+    }
+
+    function updateMusicButtonUI(playing) {
+      const btn = document.getElementById('audio-toggle');
+      const iconOn = document.getElementById('icon-sound-on');
+      const iconOff = document.getElementById('icon-sound-off');
+      if (!btn || !iconOn || !iconOff) return;
+      if (playing) {
+        iconOn.classList.remove('hidden');
+        iconOff.classList.add('hidden');
+        btn.classList.add('animate-music-playing');
+      } else {
+        iconOn.classList.add('hidden');
+        iconOff.classList.remove('hidden');
+        btn.classList.remove('animate-music-playing');
+      }
+    }
+
+    function toggleAudio() {
+      if (!isMusicPlaying) {
+        startBackgroundMusic();
+        showToast('Background music playing');
+      } else {
+        stopBackgroundMusic();
+        showToast('Background music muted');
+      }
+    }
+
+    // Ambient Floating Gold Dust Canvas
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class GoldParticle {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : -10;
+        this.size = Math.random() * 3.2 + 1.2;
+        this.speedY = Math.random() * 0.55 + 0.2;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.55 + 0.2;
+        this.isPetal = Math.random() > 0.72;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.02;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.angle) * 0.25;
+        this.angle += this.spin;
+        if (this.y > canvas.height + 15) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.globalAlpha = this.opacity;
+        if (this.isPetal) {
+          ctx.fillStyle = '#D4AF37';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.size * 1.6, this.size * 0.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#E5C158';
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 42; i++) {
+      particles.push(new GoldParticle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    // Dedicated Falling Flower Animation (Marigold, Lotus & Jasmine Petals)
+    const flowerCanvas = document.getElementById('flower-canvas');
+    const flowerCtx = flowerCanvas ? flowerCanvas.getContext('2d') : null;
+    let flowerPetals = [];
+    let areFlowersFalling = true;
+
+    const petalPalette = [
+      { fill: '#F4A226', rim: '#D97706', type: 'marigold' },
+      { fill: '#FBBF24', rim: '#D4AF37', type: 'marigold' },
+      { fill: '#F9A8D4', rim: '#EC4899', type: 'lotus' },
+      { fill: '#FFFDF7', rim: '#E5C158', type: 'jasmine' }
+    ];
+
+    function resizeFlowerCanvas() {
+      if (!flowerCanvas) return;
+      flowerCanvas.width = window.innerWidth;
+      flowerCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFlowerCanvas);
+    resizeFlowerCanvas();
+
+    class FallingFlowerPetal {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        const w = flowerCanvas ? flowerCanvas.width : window.innerWidth;
+        const h = flowerCanvas ? flowerCanvas.height : window.innerHeight;
+        const palette = petalPalette[Math.floor(Math.random() * petalPalette.length)];
+        this.x = Math.random() * w;
+        this.y = initial ? Math.random() * h : -24 - Math.random() * 40;
+        this.size = Math.random() * 6.5 + 5.5;
+        this.vy = Math.random() * 0.65 + 0.45;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.swayAmp = Math.random() * 14 + 8;
+        this.swaySpeed = Math.random() * 0.018 + 0.008;
+        this.swayPhase = Math.random() * Math.PI * 2;
+        this.angle = Math.random() * Math.PI * 2;
+        this.tiltAngle = Math.random() * Math.PI * 2;
+        this.spinSpeed = (Math.random() - 0.5) * 0.025;
+        this.tiltSpeed = Math.random() * 0.035 + 0.015;
+        this.opacity = Math.random() * 0.35 + 0.55;
+        this.color = palette.fill;
+        this.rimColor = palette.rim;
+        this.kind = palette.type;
+      }
+      update() {
+        const w = flowerCanvas ? flowerCanvas.width : window.innerWidth;
+        const h = flowerCanvas ? flowerCanvas.height : window.innerHeight;
+        this.swayPhase += this.swaySpeed;
+        this.tiltAngle += this.tiltSpeed;
+        this.angle += this.spinSpeed;
+
+        this.y += this.vy;
+        this.x += this.vx + Math.cos(this.swayPhase) * (this.swayAmp * 0.035);
+
+        if (this.y > h + 30 || this.x < -40 || this.x > w + 40) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        if (!flowerCtx) return;
+        const scaleY = 0.45 + 0.55 * Math.abs(Math.cos(this.tiltAngle));
+        flowerCtx.save();
+        flowerCtx.translate(this.x, this.y);
+        flowerCtx.rotate(this.angle);
+        flowerCtx.scale(1, scaleY);
+        flowerCtx.globalAlpha = this.opacity;
+
+        flowerCtx.beginPath();
+        if (this.kind === 'lotus') {
+          flowerCtx.moveTo(0, -this.size);
+          flowerCtx.bezierCurveTo(
+            this.size * 0.95, -this.size * 0.35,
+            this.size * 0.75, this.size * 0.85,
+            0, this.size * 0.95
+          );
+          flowerCtx.bezierCurveTo(
+            -this.size * 0.75, this.size * 0.85,
+            -this.size * 0.95, -this.size * 0.35,
+            0, -this.size
+          );
+        } else if (this.kind === 'jasmine') {
+          flowerCtx.moveTo(0, -this.size * 0.85);
+          flowerCtx.quadraticCurveTo(this.size * 0.9, -this.size * 0.2, 0, this.size * 0.85);
+          flowerCtx.quadraticCurveTo(-this.size * 0.9, -this.size * 0.2, 0, -this.size * 0.85);
+        } else {
+          flowerCtx.moveTo(0, -this.size * 0.9);
+          flowerCtx.quadraticCurveTo(this.size * 0.95, -this.size * 0.2, this.size * 0.65, this.size * 0.75);
+          flowerCtx.quadraticCurveTo(0, this.size * 0.5, -this.size * 0.65, this.size * 0.75);
+          flowerCtx.quadraticCurveTo(-this.size * 0.95, -this.size * 0.2, 0, -this.size * 0.9);
+        }
+        flowerCtx.closePath();
+
+        flowerCtx.fillStyle = this.color;
+        flowerCtx.fill();
+        flowerCtx.lineWidth = 0.75;
+        flowerCtx.strokeStyle = this.rimColor;
+        flowerCtx.stroke();
+
+        flowerCtx.restore();
+      }
+    }
+
+    for (let i = 0; i < 28; i++) {
+      flowerPetals.push(new FallingFlowerPetal());
+    }
+
+    function animateFallingFlowers() {
+      if (flowerCtx && flowerCanvas) {
+        flowerCtx.clearRect(0, 0, flowerCanvas.width, flowerCanvas.height);
+        if (areFlowersFalling) {
+          flowerPetals.forEach(petal => {
+            petal.update();
+            petal.draw();
+          });
+        }
+      }
+      requestAnimationFrame(animateFallingFlowers);
+    }
+
+    function toggleFallingFlowers() {
+      areFlowersFalling = !areFlowersFalling;
+      const iconOn = document.getElementById('icon-flowers-on');
+      const iconOff = document.getElementById('icon-flowers-off');
+      if (iconOn && iconOff) {
+        if (areFlowersFalling) {
+          iconOn.classList.remove('hidden');
+          iconOff.classList.add('hidden');
+          showToast('Falling flowers enabled');
+        } else {
+          iconOn.classList.add('hidden');
+          iconOff.classList.remove('hidden');
+          if (flowerCtx && flowerCanvas) {
+            flowerCtx.clearRect(0, 0, flowerCanvas.width, flowerCanvas.height);
+          }
+          showToast('Falling flowers paused');
+        }
+      }
+    }
+
+    window.onload = function() {
+      animateParticles();
+      animateFallingFlowers();
+      triggerScrollReveals();
+      updateStoryScrollArrow();
+      initScratchCard();
+    };
+  </script>
+</body>
+</html>
